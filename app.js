@@ -17,6 +17,50 @@ const THEME_LABELS = {
   sunset: "Sunset"
 };
 
+const FONT_FAMILIES = [
+  "Outfit", "Space Grotesk", "JetBrains Mono", "Press Start 2P", "Roboto",
+  "Open Sans", "Lato", "Montserrat", "Poppins", "Inter", "Roboto Condensed",
+  "Oswald", "Raleway", "Nunito", "Nunito Sans", "Playfair Display", "Merriweather",
+  "Source Sans 3", "Source Code Pro", "DM Sans", "DM Serif Display", "Manrope",
+  "Rubik", "Ubuntu", "Work Sans", "Fira Sans", "Fira Code", "IBM Plex Sans",
+  "IBM Plex Mono", "Noto Sans", "Noto Serif", "PT Sans", "PT Serif",
+  "Libre Baskerville", "Lora", "Cormorant Garamond", "Crimson Text", "EB Garamond",
+  "Inconsolata", "Space Mono", "Roboto Mono", "Ubuntu Mono", "Azeret Mono", "Barlow",
+  "Barlow Condensed", "Cabin", "Karla", "Mulish", "Quicksand", "Comfortaa", "Exo 2",
+  "Orbitron", "Audiowide", "Rajdhani", "Chakra Petch", "Titillium Web", "Josefin Sans",
+  "Abril Fatface", "Anton", "Bebas Neue", "Archivo", "Archivo Black", "Arimo", "Asap",
+  "Assistant", "Bitter", "Dosis", "Heebo", "Hind", "Kanit", "Lexend", "League Spartan",
+  "Merriweather Sans", "Mukta", "Overpass", "Prompt", "Sora", "Syne", "Urbanist",
+  "Vollkorn", "Yanone Kaffeesatz", "Zilla Slab", "Alegreya", "Arvo",
+  "Bricolage Grotesque", "Bungee", "Cinzel", "Fraunces", "Gabarito", "IBM Plex Serif",
+  "Jost", "Public Sans", "Red Hat Display", "Signika", "Spectral", "Teko", "Ysabeau",
+  "Barlow Semi Condensed", "Golos Text", "Instrument Sans"
+];
+
+const FONT_VALUE_ALIASES = {
+  Outfit: "outfit",
+  "Space Grotesk": "space",
+  "JetBrains Mono": "mono",
+  "Press Start 2P": "pixel"
+};
+
+const MONOSPACE_FONTS = new Set([
+  "JetBrains Mono", "Press Start 2P", "Source Code Pro", "Fira Code", "IBM Plex Mono",
+  "Inconsolata", "Space Mono", "Roboto Mono", "Ubuntu Mono", "Azeret Mono"
+]);
+
+const SERIF_FONTS = new Set([
+  "Playfair Display", "Merriweather", "DM Serif Display", "Noto Serif", "PT Serif",
+  "Libre Baskerville", "Lora", "Cormorant Garamond", "Crimson Text", "EB Garamond",
+  "Vollkorn", "Zilla Slab", "Alegreya", "Arvo", "Bitter", "IBM Plex Serif",
+  "Spectral", "Fraunces"
+]);
+
+const FONT_OPTIONS = FONT_FAMILIES.map((family) => ({
+  family,
+  value: FONT_VALUE_ALIASES[family] ?? family.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+}));
+
 const MODULE_META = {
   docs: {
     badge: "Documentation",
@@ -96,13 +140,25 @@ const doneSettingsBtn = document.getElementById("done-settings-btn");
 const resetSettingsBtn = document.getElementById("reset-settings-btn");
 const themeButtons = document.querySelectorAll(".theme-option");
 const fontSelect = document.getElementById("font-select");
+const fontSearch = document.getElementById("font-search");
+const fontResultsCount = document.getElementById("font-results-count");
+const fontProviderLink = document.getElementById("font-provider-link");
 const toggleGrid = document.getElementById("toggle-grid");
 const toggleCompact = document.getElementById("toggle-compact");
 const toggleMotion = document.getElementById("toggle-motion");
 
 const applySettings = () => {
+  const selectedFont = FONT_OPTIONS.find((font) => font.value === settings.font) ?? FONT_OPTIONS[0];
+  const fallback = MONOSPACE_FONTS.has(selectedFont.family)
+    ? "monospace"
+    : SERIF_FONTS.has(selectedFont.family)
+      ? "serif"
+      : "sans-serif";
+  settings.font = selectedFont.value;
   htmlEl.dataset.theme = settings.theme;
   htmlEl.dataset.font = settings.font;
+  htmlEl.style.setProperty("--interface-font", `"${selectedFont.family}", ${fallback}`);
+  fontProviderLink.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(selectedFont.family)}&display=swap`;
 
   bodyEl.classList.toggle("bg-grid-enabled", settings.showGrid);
   bodyEl.classList.toggle("compact-mode", settings.compactMode);
@@ -120,6 +176,32 @@ const applySettings = () => {
   toggleGrid.checked = settings.showGrid;
   toggleCompact.checked = settings.compactMode;
   toggleMotion.checked = settings.reducedMotion;
+};
+
+const renderFontOptions = (query = "") => {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const matchingFonts = FONT_OPTIONS.filter((font) => font.family.toLocaleLowerCase().includes(normalizedQuery));
+  fontSelect.replaceChildren();
+
+  if (matchingFonts.length === 0) {
+    const emptyOption = document.createElement("option");
+    emptyOption.value = "";
+    emptyOption.textContent = "No matching fonts";
+    emptyOption.disabled = true;
+    fontSelect.append(emptyOption);
+  } else {
+    matchingFonts.forEach((font) => {
+      const option = document.createElement("option");
+      option.value = font.value;
+      option.textContent = font.family;
+      fontSelect.append(option);
+    });
+  }
+
+  fontResultsCount.textContent = `${matchingFonts.length} of ${FONT_OPTIONS.length} fonts available`;
+  fontSelect.value = matchingFonts.some((font) => font.value === settings.font)
+    ? settings.font
+    : "";
 };
 
 const openSettings = () => {
@@ -184,9 +266,14 @@ themeButtons.forEach((btn) => {
 });
 
 fontSelect.addEventListener("change", (event) => {
+  if (!FONT_OPTIONS.some((font) => font.value === event.target.value)) return;
   settings.font = event.target.value;
   applySettings();
   saveSettings(settings);
+});
+
+fontSearch.addEventListener("input", () => {
+  renderFontOptions(fontSearch.value);
 });
 
 toggleGrid.addEventListener("change", (event) => {
@@ -209,8 +296,11 @@ toggleMotion.addEventListener("change", (event) => {
 
 resetSettingsBtn.addEventListener("click", () => {
   settings = { ...DEFAULT_SETTINGS };
+  fontSearch.value = "";
+  renderFontOptions();
   applySettings();
   saveSettings(settings);
 });
 
+renderFontOptions();
 applySettings();

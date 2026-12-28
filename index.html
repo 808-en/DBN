@@ -79,7 +79,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link id="font-provider-link" href="https://fonts.googleapis.com/css2?family=Outfit&display=swap" rel="stylesheet">
 
   <!-- LOCAL STYLESHEETS -->
   <link rel="stylesheet" href="themes.css">
@@ -318,11 +318,9 @@
         <!-- FONT SELECTOR -->
         <div class="space-y-2">
           <label for="font-select" class="block text-sm font-extrabold uppercase tracking-wider opacity-80">Interface Font</label>
+          <input id="font-search" class="studio-search w-full px-3.5 py-2.5 text-sm font-semibold" type="search" placeholder="Search 100 fonts..." autocomplete="off" aria-label="Search interface fonts" aria-describedby="font-results-count">
+          <p id="font-results-count" class="text-xs opacity-70" aria-live="polite">100 fonts available</p>
           <select id="font-select" class="studio-select w-full px-3.5 py-2.5 rounded-lg text-sm font-semibold">
-            <option value="outfit">Outfit (Clean Bloxd Default)</option>
-            <option value="space">Space Grotesk (Geometric)</option>
-            <option value="mono">JetBrains Mono (Code / Technical)</option>
-            <option value="pixel">Press Start 2P (Retro Voxel)</option>
           </select>
         </div>
 
