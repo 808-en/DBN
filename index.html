@@ -5,9 +5,9 @@
 
  Project:       Bloxd.io Texture Pack Studio
  Project Type:  Advanced Texture Pack & Custom CSS Web Application
- Version:       1.0.0
+ Version:       1.0.1
  Status:        Active Development
- Deployment:    #001
+ Deployment:    #002
 
 --------------------------------------------------------------------------------
  LAST UPDATED
@@ -18,9 +18,9 @@
 --------------------------------------------------------------------------------
  PROJECT CREDITS
 --------------------------------------------------------------------------------
- Lead Developer:        Entity1234
- UI/UX Architecture:    Entity1234
- Coding Credit:         Entity1234 with the assistance of Gemini
+ Lead Developer:        Atticus Herr
+ UI/UX Architecture:    Atticus Herr
+ Coding Credit:         Atticus Herr
 
 --------------------------------------------------------------------------------
  TECHNOLOGIES & SERVICES
@@ -42,7 +42,8 @@
 - Pack merger & conflict resolver
 - Crosshair & skybox lab
 - Pack validator & analyzer
-- Multi-theme & font settings system
+- Separate themes.css & multi-font settings system
+- Frosted blur overlay pop-up modals
 
 --------------------------------------------------------------------------------
  IMPORTANT NOTES
@@ -60,7 +61,7 @@
  COPYRIGHT
 --------------------------------------------------------------------------------
  © 2026 Bloxd.io Texture Pack Studio
- Coding Credit: Entity1234 on Bloxd
+ Coding Credit: Atticus Herr
  All Rights Reserved.
 
 ================================================================================
@@ -80,7 +81,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
-  <!-- LOCAL STYLESHEET -->
+  <!-- LOCAL STYLESHEETS -->
+  <link rel="stylesheet" href="themes.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="min-h-screen flex flex-col bg-grid-enabled">
@@ -121,7 +123,7 @@
       <div class="text-center max-w-3xl mx-auto space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full studio-pill text-xs font-bold uppercase tracking-wider">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>v1.0.0 Studio Launcher</span>
+          <span>v1.0.1 Studio Launcher</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
           What do you want to do today?
@@ -270,11 +272,11 @@
   <footer class="studio-footer mt-auto py-5 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold opacity-75">
       <span>&copy; 2026 Bloxd.io Texture Pack Studio &bull; Atticus Herr</span>
-      <span>Version 1.0.0 &bull; Unofficial Community Tool</span>
+      <span>Version 1.0.1 &bull; Unofficial Community Tool</span>
     </div>
   </footer>
 
-  <!-- SETTINGS MODAL -->
+  <!-- SETTINGS MODAL OVERLAY -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="settings-panel w-full max-w-lg rounded-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 settings-header">
