@@ -125,11 +125,13 @@ const applySettings = () => {
 const openSettings = () => {
   settingsModal.classList.remove("hidden");
   settingsModal.classList.add("flex");
+  bodyEl.classList.add("modal-open");
 };
 
 const closeSettings = () => {
   settingsModal.classList.add("hidden");
   settingsModal.classList.remove("flex");
+  bodyEl.classList.remove("modal-open");
 };
 
 const openWorkspace = (mode) => {
