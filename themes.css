@@ -12,6 +12,12 @@ html[data-theme="bloxd"] {
   --primary-text: #0b1628;
   --secondary: #394461;
   --secondary-dark: #22293b;
+  
+  /* Bloxd Classic Yellow/Gold Button */
+  --button: #ffd45c;
+  --button-hover: #ffe082;
+  --button-dark: #c99a2e;
+  --button-text: #1e1808;
 }
 
 html[data-theme="bloxdhub"] {
@@ -27,7 +33,14 @@ html[data-theme="bloxdhub"] {
   --primary-text: #08121c;
   --secondary: #262e40;
   --secondary-dark: #151924;
+  
+  /* BloxdHub Button */
+  --button: #38bdf8;
+  --button-hover: #7dd3fc;
+  --button-dark: #0284c7;
+  --button-text: #08121c;
 }
+
 
 html[data-theme="crimson"] {
   --bg: #1f1417;
