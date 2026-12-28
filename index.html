@@ -1,0 +1,367 @@
+<!--
+================================================================================
+ BLOXD.IO TEXTURE PACK STUDIO — WEBSITE PROJECT
+================================================================================
+
+ Project:       Bloxd.io Texture Pack Studio
+ Project Type:  Advanced Texture Pack & Custom CSS Web Application
+ Version:       1.0.0
+ Status:        Active Development
+ Deployment:    #001
+
+--------------------------------------------------------------------------------
+ LAST UPDATED
+--------------------------------------------------------------------------------
+ Date:          December 28, 2026
+ Updated By:    Atticus Herr (Site Owner)
+
+--------------------------------------------------------------------------------
+ PROJECT CREDITS
+--------------------------------------------------------------------------------
+ Lead Developer:        Entity1234
+ UI/UX Architecture:    Entity1234
+ Coding Credit:         Entity1234 with the assistance of Gemini
+
+--------------------------------------------------------------------------------
+ TECHNOLOGIES & SERVICES
+--------------------------------------------------------------------------------
+ HTML5
+ CSS3
+ JavaScript (ES2026)
+ Tailwind CSS
+ Font Awesome
+
+--------------------------------------------------------------------------------
+ MAIN FEATURES
+--------------------------------------------------------------------------------
+- Front-page workflow launcher
+- Texture pack documentation hub
+- Uploaded pack customizer (.zip / folder)
+- Scratch texture pack builder
+- Custom bloxd.io CSS studio
+- Pack merger & conflict resolver
+- Crosshair & skybox lab
+- Pack validator & analyzer
+- Multi-theme & font settings system
+
+--------------------------------------------------------------------------------
+ IMPORTANT NOTES
+--------------------------------------------------------------------------------
+ This project is an unofficial community tool for bloxd.io texture packs.
+
+ External services and libraries used by this project retain their respective
+ copyrights, trademarks, licenses, and terms of use.
+
+ To site Developers:
+ Please update the Version and Last Updated fields whenever a significant
+ release or feature update is made.
+
+--------------------------------------------------------------------------------
+ COPYRIGHT
+--------------------------------------------------------------------------------
+ © 2026 Bloxd.io Texture Pack Studio
+ Coding Credit: Entity1234 on Bloxd
+ All Rights Reserved.
+
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="bloxd" data-font="outfit">
+<head>
+  <!-- META & DOCUMENT SETUP -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloxd.io Texture Pack Studio</title>
+
+  <!-- THIRD-PARTY PROVIDERS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- LOCAL STYLESHEET -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col bg-grid-enabled">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="studio-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="home-btn" class="flex items-center gap-3 text-left focus:outline-none">
+        <div class="brand-cube flex items-center justify-center w-10 h-10 rounded-lg">
+          <i class="fa-solid fa-cubes text-lg"></i>
+        </div>
+        <div>
+          <span class="block font-extrabold text-lg leading-tight tracking-tight">Bloxd Studio</span>
+          <span class="block text-xs opacity-75 font-semibold">Texture Pack &amp; CSS Customizer</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="active-theme-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-md studio-pill">
+          <i class="fa-solid fa-palette"></i>
+          <span>Bloxd</span>
+        </span>
+        <button id="open-settings-btn" class="studio-btn studio-btn-secondary px-3.5 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-gear"></i>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- FRONT PAGE / WORKFLOW LAUNCHER -->
+    <section id="home-view" class="space-y-10">
+
+      <!-- HERO PROMPT -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full studio-pill text-xs font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>v1.0.0 Studio Launcher</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          What do you want to do today?
+        </h1>
+        <p class="text-base sm:text-lg opacity-80">
+          Choose a workspace below to build, edit, merge, or style your custom bloxd.io texture pack and interface CSS.
+        </p>
+      </div>
+
+      <!-- PRIMARY WORKFLOW CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="workflow-card p-6 rounded-xl flex flex-col justify-between gap-5" data-mode="docs">
+          <div class="space-y-3">
+            <div class="card-icon w-12 h-12 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-book-open text-xl"></i>
+            </div>
+            <h2 class="text-xl font-extrabold">Read Documentation</h2>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Learn texture paths, atlas sizes, skybox layouts, naming rules, and how to load packs in bloxd.io.
+            </p>
+          </div>
+          <button class="studio-btn studio-btn-primary w-full py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2">
+            <span>Open Docs</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </article>
+
+        <article class="workflow-card p-6 rounded-xl flex flex-col justify-between gap-5" data-mode="upload">
+          <div class="space-y-3">
+            <div class="card-icon w-12 h-12 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-file-zipper text-xl"></i>
+            </div>
+            <h2 class="text-xl font-extrabold">Customize Uploaded Pack</h2>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Drop in an existing .zip or folder to swap textures, adjust tints, tweak opacity, and re-export cleanly.
+            </p>
+          </div>
+          <button class="studio-btn studio-btn-primary w-full py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2">
+            <span>Upload Pack</span>
+            <i class="fa-solid fa-upload"></i>
+          </button>
+        </article>
+
+        <article class="workflow-card p-6 rounded-xl flex flex-col justify-between gap-5" data-mode="scratch">
+          <div class="space-y-3">
+            <div class="card-icon w-12 h-12 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-layer-group text-xl"></i>
+            </div>
+            <h2 class="text-xl font-extrabold">Build From Scratch</h2>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Start with a clean bloxd.io template, paint blocks in a pixel editor, and bundle a ready-to-use pack.
+            </p>
+          </div>
+          <button class="studio-btn studio-btn-primary w-full py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2">
+            <span>Start Building</span>
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </article>
+
+        <article class="workflow-card p-6 rounded-xl flex flex-col justify-between gap-5" data-mode="css">
+          <div class="space-y-3">
+            <div class="card-icon w-12 h-12 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-code text-xl"></i>
+            </div>
+            <h2 class="text-xl font-extrabold">Make Custom CSS</h2>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Design custom hotbars, crosshairs, fonts, menus, and HUD overlays with live preview and CSS export.
+            </p>
+          </div>
+          <button class="studio-btn studio-btn-primary w-full py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2">
+            <span>Open CSS Studio</span>
+            <i class="fa-solid fa-paintbrush"></i>
+          </button>
+        </article>
+      </div>
+
+      <!-- ADDITIONAL TOOL IDEAS -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>More Tools</span>
+          </h2>
+          <span class="text-xs font-bold opacity-70 uppercase tracking-wider">Extra Modules</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="workflow-card p-5 rounded-xl flex items-start gap-4 cursor-pointer" data-mode="merger">
+            <div class="card-icon shrink-0 w-11 h-11 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-object-group"></i>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-extrabold text-base">Pack Merger</h3>
+              <p class="text-sm opacity-80">Combine multiple texture packs and pick which file wins when textures overlap.</p>
+            </div>
+          </article>
+
+          <article class="workflow-card p-5 rounded-xl flex items-start gap-4 cursor-pointer" data-mode="crosshair">
+            <div class="card-icon shrink-0 w-11 h-11 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-crosshairs"></i>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-extrabold text-base">Crosshair &amp; Skybox Lab</h3>
+              <p class="text-sm opacity-80">Craft crisp PvP crosshairs, gradient skies, and preview them over a live block scene.</p>
+            </div>
+          </article>
+
+          <article class="workflow-card p-5 rounded-xl flex items-start gap-4 cursor-pointer" data-mode="validator">
+            <div class="card-icon shrink-0 w-11 h-11 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-shield-check"></i>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-extrabold text-base">Pack Validator</h3>
+              <p class="text-sm opacity-80">Scan a pack for broken filenames, wrong dimensions, duplicate files, and oversized PNGs.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ACTIVE WORKSPACE PLACEHOLDER -->
+    <section id="workspace-view" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button id="back-home-btn" class="studio-btn studio-btn-secondary px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back to Launcher</span>
+        </button>
+        <span id="workspace-badge" class="studio-pill px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">Module</span>
+      </div>
+
+      <div class="workflow-card p-8 sm:p-12 rounded-xl text-center space-y-4">
+        <div id="workspace-icon" class="card-icon w-16 h-16 mx-auto rounded-xl flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-cubes"></i>
+        </div>
+        <h2 id="workspace-title" class="text-2xl sm:text-3xl font-extrabold">Workspace</h2>
+        <p id="workspace-description" class="max-w-xl mx-auto text-sm sm:text-base opacity-80">
+          This module is ready to be built next.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="studio-footer mt-auto py-5 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold opacity-75">
+      <span>&copy; 2026 Bloxd.io Texture Pack Studio &bull; Atticus Herr</span>
+      <span>Version 1.0.0 &bull; Unofficial Community Tool</span>
+    </div>
+  </footer>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="settings-panel w-full max-w-lg rounded-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 settings-header">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-sliders"></i>
+          <h2 id="settings-title" class="text-lg font-extrabold">Studio Settings</h2>
+        </div>
+        <button id="close-settings-btn" class="studio-btn studio-btn-secondary w-9 h-9 rounded-lg flex items-center justify-center" aria-label="Close settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+        <!-- THEME SELECTOR -->
+        <div class="space-y-3">
+          <label class="block text-sm font-extrabold uppercase tracking-wider opacity-80">Theme</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="theme-grid">
+            <button class="theme-option p-2.5 rounded-lg text-xs font-bold flex items-center gap-2" data-theme-value="bloxd">
+              <span class="swatch swatch-bloxd"></span><span>Bloxd</span>
+            </button>
+            <button class="theme-option p-2.5 rounded-lg text-xs font-bold flex items-center gap-2" data-theme-value="bloxdhub">
+              <span class="swatch swatch-bloxdhub"></span><span>BloxdHub</span>
+            </button>
+            <button class="theme-option p-2.5 rounded-lg text-xs font-bold flex items-center gap-2" data-theme-value="crimson">
+              <span class="swatch swatch-crimson"></span><span>Crimson</span>
+            </button>
+            <button class="theme-option p-2.5 rounded-lg text-xs font-bold flex items-center gap-2" data-theme-value="emerald">
+              <span class="swatch swatch-emerald"></span><span>Emerald</span>
+            </button>
+            <button class="theme-option p-2.5 rounded-lg text-xs font-bold flex items-center gap-2" data-theme-value="amethyst">
+              <span class="swatch swatch-amethyst"></span><span>Amethyst</span>
+            </button>
+            <button class="theme-option p-2.5 rounded-lg text-xs font-bold flex items-center gap-2" data-theme-value="sunset">
+              <span class="swatch swatch-sunset"></span><span>Sunset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- FONT SELECTOR -->
+        <div class="space-y-2">
+          <label for="font-select" class="block text-sm font-extrabold uppercase tracking-wider opacity-80">Interface Font</label>
+          <select id="font-select" class="studio-select w-full px-3.5 py-2.5 rounded-lg text-sm font-semibold">
+            <option value="outfit">Outfit (Clean Bloxd Default)</option>
+            <option value="space">Space Grotesk (Geometric)</option>
+            <option value="mono">JetBrains Mono (Code / Technical)</option>
+            <option value="pixel">Press Start 2P (Retro Voxel)</option>
+          </select>
+        </div>
+
+        <!-- UI PREFERENCES -->
+        <div class="space-y-3">
+          <span class="block text-sm font-extrabold uppercase tracking-wider opacity-80">Preferences</span>
+
+          <label class="flex items-center justify-between gap-4 p-3 rounded-lg studio-toggle-row cursor-pointer">
+            <div>
+              <span class="block text-sm font-bold">Show Voxel Grid Background</span>
+              <span class="block text-xs opacity-70">Display the subtle blocky backdrop grid</span>
+            </div>
+            <input id="toggle-grid" type="checkbox" class="studio-checkbox" checked>
+          </label>
+
+          <label class="flex items-center justify-between gap-4 p-3 rounded-lg studio-toggle-row cursor-pointer">
+            <div>
+              <span class="block text-sm font-bold">Compact Layout</span>
+              <span class="block text-xs opacity-70">Tighter spacing across cards and panels</span>
+            </div>
+            <input id="toggle-compact" type="checkbox" class="studio-checkbox">
+          </label>
+
+          <label class="flex items-center justify-between gap-4 p-3 rounded-lg studio-toggle-row cursor-pointer">
+            <div>
+              <span class="block text-sm font-bold">Reduced Motion</span>
+              <span class="block text-xs opacity-70">Disable card lift and transition animations</span>
+            </div>
+            <input id="toggle-motion" type="checkbox" class="studio-checkbox">
+          </label>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 settings-footer flex items-center justify-between gap-3">
+        <button id="reset-settings-btn" class="text-xs font-bold opacity-75 hover:opacity-100 underline">Reset Defaults</button>
+        <button id="done-settings-btn" class="studio-btn studio-btn-primary px-5 py-2 rounded-lg text-sm font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCAL SCRIPT -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
