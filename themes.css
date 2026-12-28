@@ -1,3 +1,14 @@
+/* 
+Welcome to themes.css .
+This page stores the CSS (Cascading Style Sheets) data for the themes available on the site.
+
+You are allowed to copy and repurpose this data, but please keep this comment at the top.
+
+
+Made by Entity1234 on Bloxd.
+        @Entity1234 on BloxdHub
+*/
+
 :root,
 html[data-theme="bloxd"] {
   --bg: #1e2433;
